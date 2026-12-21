@@ -11,6 +11,7 @@ jobs:
     env:
       ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
       ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
+      ACLOCAL_PATH: /usr/share/aclocal
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -24,9 +25,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
-            zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake \
-            lld patchelf
+            git zip unzip openjdk-17-jdk autoconf automake libtool libtool-bin \
+            libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev \
+            libssl-dev lld patchelf
 
       - name: Install Android SDK & Build-Tools
         run: |
@@ -58,7 +59,7 @@ jobs:
           path: |
             ~/.buildozer
             ~/.gradle
-          key: buildozer-sdk33-v2-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-sdk33-v3-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
 
       - name: Build APK
         run: buildozer android debug
